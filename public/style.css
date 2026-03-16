@@ -1,0 +1,146 @@
+/* ====================== 基礎 reset ====================== */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* ====================== 背景 ====================== */
+body{
+  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  background-image:url('images/BLACK.jpg');           /* 背景圖片 */
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ====================== 聊天容器（深色霧面玻璃） ====================== */
+#chat-container{
+  width:100%;max-width:600px;height:90vh;
+  background:rgba(0,0,0,0.35);               /* 較深的底色（原本較淡） */
+  border-radius:20px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.2);
+  backdrop-filter:blur(12px);               /* 霧面效果 */
+  -webkit-backdrop-filter:blur(12px);
+  display:flex;
+  flex-direction:column;
+}
+
+/* ====================== 訊息區 ====================== */
+#messages{
+  flex:1;
+  overflow-y:auto;
+  padding:15px;
+  background:transparent;
+}
+
+/* ====================== 訊息氣泡 ====================== */
+.message{
+  display:flex;
+  margin-bottom:12px;
+}
+.message .avatar{
+  width:32px;height:32px;
+  border-radius:50%;
+  background:#4a90e2;
+  margin-right:10px;
+  flex-shrink:0;
+}
+
+/* ---- AI 頭像換成 alye.jpg ---- */
+.message.ai .avatar{
+  background:transparent;
+  background-image:url('images/alye.jpg');          /* AI 頭像 */
+  background-size:cover;
+  background-position:center;
+}
+
+/* 氣泡本體 */
+.message .bubble{
+  max-width:80%;
+  padding:10px 15px;
+  border-radius:15px;
+  position:relative;                       /* 為了時間文字絕對定位 */
+  word-wrap:break-word;
+  padding-right:80px;                        /* 給時間留點空間 */
+}
+.message.user .bubble{background:rgba(220,248,198,0.85);align-self:flex-end;}
+.message.ai   .bubble{background:rgba(241,240,240,0.85);align-self:flex-start;}
+
+/* 時間文字（白色、右下角） */
+.bubble .time{
+  position:absolute;
+  right:8px;bottom:6px;
+  font-size:10px;
+  color:#2e2e2e;                               /* 完全白 */
+  line-height:1;
+}
+
+/* ====================== 輸入區（深色霧面玻璃） ====================== */
+#input-area{
+  display:flex;
+  padding:10px;
+  border-top:1px solid rgba(255,255,255,0.2);
+  background:rgba(0,0,0,0.25);               /* 更深的霧面底色 */
+  border-bottom-left-radius:20px;
+  border-bottom-right-radius:20px;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+
+/* 文字框本身 */
+#input{
+  flex:1;
+  height:80px;               /* 拉長的高度（可自行調整） */
+  resize:none;
+  padding:8px;
+  font-size:14px;
+  border:none;
+  border-radius:6px;
+  background:rgba(255,255,255,0.15);
+  color:#fff;                /* 輸入文字顏色白 */
+  outline:none;
+}
+
+/* 讓 placeholder 也是白色（預設會是灰） */
+#input::placeholder{
+  color:rgba(255,255,255,0.7);
+}
+
+/* 若你仍想保留「清除」的按鈕（未放在 HTML 中）可自行加 */
+
+
+#messages::-webkit-scrollbar {
+    width: 8px;                      /* 只需要垂直捲軸，寬度 8px */
+    height: 8px;                     /* 若有水平捲軸可用 */
+}
+#messages::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.1);   /* 輕微半透明 */
+    border-radius: 4px;
+    /* 霧化效果：在支援的瀏覽器上會模糊背景 */
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+#messages::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.35);
+    border-radius: 4px;
+}
+#messages::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.45);
+}
+
+/* textarea（輸入框）本身的捲動條 */
+#input::-webkit-scrollbar {
+    width: 6px;
+}
+#input::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+#input::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.25);
+    border-radius: 3px;
+}
+#input::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.35);
+}
